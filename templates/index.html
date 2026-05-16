@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spam Detection System</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background-color: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container{
+            width: 100%;
+            max-width: 750px;
+            background-color: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1{
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+
+        .input-section{
+            margin-bottom: 25px;
+        }
+
+        label{
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        textarea{
+            width: 100%;
+            min-height: 180px;
+            resize: vertical;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        textarea:focus{
+            border-color: #2563eb;
+        }
+
+        button{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background-color: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: #1d4ed8;
+        }
+
+        .result-section{
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+        }
+
+        .result-section h2{
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .message-box{
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .prediction{
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .spam{
+            color: #dc2626;
+        }
+
+        .ham{
+            color: #16a34a;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Spam Detection System</h1>
+
+        <form action="/predict" method="POST">
+
+            <div class="input-section">
+
+                <label>Enter Your Message</label>
+
+                <textarea 
+                    name="message"
+                    placeholder="Write your SMS or message here..."
+                    required
+                >{{ message if message else '' }}</textarea>
+
+            </div>
+
+            <button type="submit">
+                Predict Message
+            </button>
+
+        </form>
+
+
+        {% if prediction %}
+
+        <div class="result-section">
+
+            <h2>Prediction Result</h2>
+
+            <div class="message-box">
+                <strong>Your Message:</strong>
+                <p>{{ message }}</p>
+            </div>
+
+            <p class="prediction {{ prediction }}">
+                {{ prediction }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
